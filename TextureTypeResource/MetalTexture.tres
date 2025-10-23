@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="TextureTypeResource" load_steps=4 format=3 uid="uid://c2b3ks8mrvusr"]
+
+[ext_resource type="Script" uid="uid://dr1wlp4m7ndly" path="res://TextureTypeResource.gd" id="1_ew8jg"]
+[ext_resource type="Texture2D" uid="uid://grmkfryk316h" path="res://Art/tempjojo3.png" id="2_ew8jg"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ew8jg"]
+bounce = 0.25
+
+[resource]
+script = ExtResource("1_ew8jg")
+type_name = "MetalTexture"
+texture = ExtResource("2_ew8jg")
+physics_material = SubResource("PhysicsMaterial_ew8jg")
+mass = 100.0
+has_collision = true
+gravity_scale = 1.0
+can_move = true
+is_hover = false
+hover_distance = 0.0
+hover_force = 0.0
+metadata/_custom_type_script = "uid://dr1wlp4m7ndly"

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="TextureTypeResource" load_steps=4 format=3 uid="uid://dp0m32jc0exvu"]
+
+[ext_resource type="Script" uid="uid://dr1wlp4m7ndly" path="res://TextureTypeResource.gd" id="1_ttb6o"]
+[ext_resource type="Texture2D" uid="uid://bmlqrqq12najx" path="res://Art/tempjojo2.png" id="2_22fq2"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_22fq2"]
+
+[resource]
+script = ExtResource("1_ttb6o")
+type_name = "BoxTexture"
+texture = ExtResource("2_22fq2")
+physics_material = SubResource("PhysicsMaterial_22fq2")
+mass = 5.0
+has_collision = true
+gravity_scale = 1.0
+can_move = true
+is_hover = false
+hover_distance = 0.0
+hover_force = 0.0
+metadata/_custom_type_script = "uid://dr1wlp4m7ndly"

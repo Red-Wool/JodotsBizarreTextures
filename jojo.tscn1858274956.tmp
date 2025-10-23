@@ -1,0 +1,103 @@
+[gd_scene load_steps=18 format=3 uid="uid://do4wn1k5muphe"]
+
+[ext_resource type="Script" uid="uid://clny14yynyx3g" path="res://Camera.gd" id="1_ihe5l"]
+[ext_resource type="Texture2D" uid="uid://cux37xb4cpnj6" path="res://evilgodot.png" id="2_a7rf4"]
+[ext_resource type="Script" uid="uid://1qw5fiy4lpap" path="res://PlayerTextureNode.gd" id="2_li41k"]
+[ext_resource type="Script" uid="uid://hxtx664dhrey" path="res://PlayerTextureStand.gd" id="4_05hqq"]
+[ext_resource type="Texture2D" uid="uid://c573vvs4rc3bl" path="res://fill_bucket.png" id="4_a7rf4"]
+[ext_resource type="Texture2D" uid="uid://gp1e3uxdgdov" path="res://Art/tempjojo1.png" id="5_a7rf4"]
+[ext_resource type="Resource" uid="uid://bmva1k3oxitbo" path="res://TextureTypeResource/GroundTexture.tres" id="6_j5ug3"]
+[ext_resource type="Shader" uid="uid://c6tn0m3udyyhx" path="res://TextureOverlay.gdshader" id="7_am6c1"]
+[ext_resource type="PackedScene" uid="uid://c2s4ge4srs8dt" path="res://texture_node.tscn" id="13_6leu7"]
+[ext_resource type="Texture2D" uid="uid://bmfneleh65am3" path="res://Art/tempjojo7.png" id="15_6leu7"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_6leu7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_li41k"]
+size = Vector2(50, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uymag"]
+size = Vector2(30, 30)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wn4il"]
+shader = ExtResource("7_am6c1")
+shader_parameter/overlayTexture = ExtResource("15_6leu7")
+shader_parameter/scroll = true
+shader_parameter/scroll_speed = 0.1
+
+[sub_resource type="Gradient" id="Gradient_6leu7"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5h04w"]
+gradient = SubResource("Gradient_6leu7")
+width = 2048
+height = 2048
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_onleg"]
+friction = 0.3
+
+[node name="JoJo" type="Node2D"]
+
+[node name="Camera" type="Camera2D" parent="."]
+zoom = Vector2(1.3, 1.3)
+script = ExtResource("1_ihe5l")
+player_offset = Vector2(0, -50)
+
+[node name="Player" type="RigidBody2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(-12, -258)
+collision_layer = 3
+physics_material_override = SubResource("PhysicsMaterial_6leu7")
+angular_damp_mode = 1
+angular_damp = 1000.0
+script = ExtResource("2_li41k")
+speed = 400.0
+jump = 400.0
+block_texture_grab = true
+
+[node name="Collision" type="CollisionShape2D" parent="Player"]
+shape = SubResource("RectangleShape2D_li41k")
+
+[node name="Visual" type="Sprite2D" parent="Player"]
+z_index = 1
+texture = ExtResource("2_a7rf4")
+
+[node name="TextureStand" type="Node2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(100, -61)
+script = ExtResource("4_05hqq")
+
+[node name="Visual" type="Sprite2D" parent="TextureStand"]
+z_index = 1
+texture_filter = 3
+texture = ExtResource("4_a7rf4")
+
+[node name="TextureGrabbed" type="Sprite2D" parent="TextureStand"]
+visible = false
+z_index = 1
+position = Vector2(0, -50)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_a7rf4")
+
+[node name="RayCast2D" type="RayCast2D" parent="TextureStand"]
+collision_mask = 2
+
+[node name="Area2D" type="Area2D" parent="TextureStand"]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TextureStand/Area2D"]
+shape = SubResource("RectangleShape2D_uymag")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = -100
+material = SubResource("ShaderMaterial_wn4il")
+texture = SubResource("GradientTexture2D_5h04w")
+
+[node name="CloudTextureNode" parent="." instance=ExtResource("13_6leu7")]
+position = Vector2(96, 67)
+collision_layer = 2
+collision_mask = 4
+mass = 100.0
+physics_material_override = SubResource("PhysicsMaterial_onleg")
+gravity_scale = 0.0
+current_texture_type = ExtResource("6_j5ug3")

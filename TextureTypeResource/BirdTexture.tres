@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="TextureTypeResource" load_steps=4 format=3 uid="uid://nejm47cx6ib0"]
+
+[ext_resource type="Script" uid="uid://dr1wlp4m7ndly" path="res://TextureTypeResource.gd" id="1_rxmmx"]
+[ext_resource type="Texture2D" uid="uid://cmck6mmvdmycy" path="res://Art/tempjojo8.png" id="2_t0sjh"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_t0sjh"]
+friction = 2.0
+rough = true
+
+[resource]
+script = ExtResource("1_rxmmx")
+type_name = "BirdTexture"
+texture = ExtResource("2_t0sjh")
+physics_material = SubResource("PhysicsMaterial_t0sjh")
+mass = 5.0
+has_collision = true
+gravity_scale = 0.2
+can_move = true
+is_hover = true
+hover_distance = 200.0
+hover_force = 200000.0
+metadata/_custom_type_script = "uid://dr1wlp4m7ndly"

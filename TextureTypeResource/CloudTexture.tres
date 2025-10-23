@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="TextureTypeResource" load_steps=4 format=3 uid="uid://cgwkeap8ejvpl"]
+
+[ext_resource type="Script" uid="uid://dr1wlp4m7ndly" path="res://TextureTypeResource.gd" id="1_w8aj2"]
+[ext_resource type="Texture2D" uid="uid://d0bt2u2c1w1lx" path="res://Art/tempjojo6.png" id="2_hh8gc"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_onleg"]
+friction = 0.3
+
+[resource]
+script = ExtResource("1_w8aj2")
+type_name = "CloudTexture"
+texture = ExtResource("2_hh8gc")
+physics_material = SubResource("PhysicsMaterial_onleg")
+mass = 100.0
+has_collision = false
+gravity_scale = 0.0
+can_move = true
+is_hover = false
+hover_distance = 0.0
+hover_force = 0.0
+metadata/_custom_type_script = "uid://dr1wlp4m7ndly"

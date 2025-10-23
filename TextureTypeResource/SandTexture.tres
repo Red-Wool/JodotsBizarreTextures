@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="TextureTypeResource" load_steps=4 format=3 uid="uid://3p67ro0m43sc"]
+
+[ext_resource type="Script" uid="uid://dr1wlp4m7ndly" path="res://TextureTypeResource.gd" id="1_h446m"]
+[ext_resource type="Texture2D" uid="uid://cqdcdqytgia08" path="res://Art/tempjojo9.png" id="2_r85ij"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_h446m"]
+friction = 2.0
+rough = true
+absorbent = true
+
+[resource]
+script = ExtResource("1_h446m")
+type_name = "SandTexture"
+texture = ExtResource("2_r85ij")
+physics_material = SubResource("PhysicsMaterial_h446m")
+mass = 20.0
+has_collision = true
+gravity_scale = 1.0
+can_move = true
+is_hover = false
+hover_distance = 0.0
+hover_force = 0.0
+metadata/_custom_type_script = "uid://dr1wlp4m7ndly"

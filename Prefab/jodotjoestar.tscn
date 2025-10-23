@@ -1,0 +1,54 @@
+[gd_scene load_steps=7 format=3 uid="uid://cil36p0x7xivu"]
+
+[ext_resource type="Script" uid="uid://1qw5fiy4lpap" path="res://PlayerTextureNode.gd" id="1_pod0l"]
+[ext_resource type="Texture2D" uid="uid://cux37xb4cpnj6" path="res://evilgodot.png" id="2_m1lgv"]
+[ext_resource type="AudioStream" uid="uid://dfishc7uxl4q4" path="res://Summon_Voicelinemov.wav" id="3_v4rgr"]
+[ext_resource type="AudioStream" uid="uid://bo3gtsq22r0d3" path="res://Cool_Voicelinemov.wav" id="4_nu11g"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_6leu7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_li41k"]
+size = Vector2(50, 50)
+
+[node name="Jodot" type="RigidBody2D"]
+collision_layer = 3
+physics_material_override = SubResource("PhysicsMaterial_6leu7")
+contact_monitor = true
+max_contacts_reported = 4
+angular_damp_mode = 1
+angular_damp = 1000.0
+script = ExtResource("1_pod0l")
+speed = 400.0
+jump = 400.0
+block_texture_grab = true
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_li41k")
+
+[node name="Visual" type="Sprite2D" parent="."]
+z_index = 1
+texture = ExtResource("2_m1lgv")
+
+[node name="RayCast" type="RayCast2D" parent="."]
+collision_mask = 2
+
+[node name="Dialogue" type="RichTextLabel" parent="RayCast"]
+z_index = 1
+offset_left = -100.0
+offset_top = -160.0
+offset_right = 100.0
+offset_bottom = -40.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "My Name is Jodot Joestar"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Summon" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_v4rgr")
+
+[node name="Cool" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_nu11g")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

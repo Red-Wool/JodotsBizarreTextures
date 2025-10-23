@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="TextureTypeResource" load_steps=4 format=3 uid="uid://bjfo4g3wpygqs"]
+
+[ext_resource type="Script" uid="uid://dr1wlp4m7ndly" path="res://TextureTypeResource.gd" id="1_xcswa"]
+[ext_resource type="Texture2D" uid="uid://bud61i5ichm6n" path="res://Art/tempjojo10.png" id="2_mhsup"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_mhsup"]
+
+[resource]
+script = ExtResource("1_xcswa")
+type_name = "LavaTexture"
+texture = ExtResource("2_mhsup")
+physics_material = SubResource("PhysicsMaterial_mhsup")
+mass = 1.0
+has_collision = true
+gravity_scale = 0.0
+can_move = false
+is_hover = false
+hover_distance = 0.0
+hover_force = 0.0
+metadata/_custom_type_script = "uid://dr1wlp4m7ndly"

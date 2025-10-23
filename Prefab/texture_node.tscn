@@ -1,0 +1,47 @@
+[gd_scene load_steps=10 format=3 uid="uid://c2s4ge4srs8dt"]
+
+[ext_resource type="Script" uid="uid://d2mij5kc52iaq" path="res://TextureNode.gd" id="1_a77ty"]
+[ext_resource type="Resource" uid="uid://cgwkeap8ejvpl" path="res://TextureTypeResource/CloudTexture.tres" id="2_4dl01"]
+[ext_resource type="Shader" uid="uid://c6tn0m3udyyhx" path="res://TextureOverlay.gdshader" id="3_oljnv"]
+[ext_resource type="Texture2D" uid="uid://d0bt2u2c1w1lx" path="res://Art/tempjojo6.png" id="4_e0bjb"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_onleg"]
+friction = 0.3
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hnsdu"]
+resource_local_to_scene = true
+shader = ExtResource("3_oljnv")
+shader_parameter/overlayTexture = ExtResource("4_e0bjb")
+shader_parameter/scroll = false
+shader_parameter/scroll_speed = 1.0
+
+[sub_resource type="Gradient" id="Gradient_i08ya"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6leu7"]
+resource_local_to_scene = true
+gradient = SubResource("Gradient_i08ya")
+width = 128
+height = 128
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hnsdu"]
+resource_local_to_scene = true
+size = Vector2(128, 128)
+
+[node name="TextureNode" type="RigidBody2D"]
+collision_layer = 2
+collision_mask = 4
+mass = 100.0
+physics_material_override = SubResource("PhysicsMaterial_onleg")
+gravity_scale = 0.0
+script = ExtResource("1_a77ty")
+current_texture_type = ExtResource("2_4dl01")
+area_size = Vector2(128, 128)
+
+[node name="Visual" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_hnsdu")
+texture = SubResource("GradientTexture2D_6leu7")
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_hnsdu")
+
+[node name="RayCast" type="RayCast2D" parent="."]
